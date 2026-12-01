@@ -1,0 +1,17 @@
+# Local production-like stack:  JWT_SECRET=<long random> docker compose up --build
+services:
+  mongo:
+    image: mongo:7
+    volumes: [mongo-data:/data/db]
+  app:
+    build: .
+    ports: ["5000:5000"]
+    depends_on: [mongo]
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/healthyroutine
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      CLIENT_URL: http://localhost:5000
+      NODE_ENV: production
+      COOKIE_SAMESITE: lax
+volumes:
+  mongo-data:
